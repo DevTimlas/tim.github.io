@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timilehin Oladejo — ML / AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0d1b2a;
+    --navy2:  #122338;
+    --gold:   #c9a84c;
+    --goldt:  rgba(201,168,76,0.15);
+    --white:  #f4f1eb;
+    --gray:   #8a9bb0;
+    --card:   #111e2d;
+    --border: rgba(201,168,76,0.18);
+    --glow:   rgba(201,168,76,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── Custom cursor ── */
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0.6;
+  }
+  body:hover .cursor-ring { opacity: 0.6; }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1; opacity: 0.4;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 16px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); font-size: 13px; text-decoration: none;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%); top: -100px; right: -100px; }
+  .orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(30,80,140,0.3), transparent 70%); bottom: 0; left: 100px; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--goldt);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1.hero-name .gold { color: var(--gold); }
+  h1.hero-name .outline {
+    -webkit-text-stroke: 1.5px var(--white);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    margin-top: 24px;
+    font-size: 17px;
+    color: var(--gray);
+    max-width: 560px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-tagline strong { color: var(--white); font-weight: 500; }
+
+  .hero-cta {
+    margin-top: 44px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--navy);
+    font-weight: 500;
+  }
+  .btn-gold:hover { background: #dbb95a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--white);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-stats {
+    margin-top: 60px;
+    display: flex; gap: 48px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Sections ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--gray);
+    max-width: 540px;
+    margin-bottom: 60px;
+    font-size: 15px;
+  }
+
+  /* ── About ── */
+  #about { background: var(--navy2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transform: rotate(2deg);
+  }
+  .about-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    background: var(--goldt);
+    border-radius: 16px;
+    transform: rotate(-1deg);
+  }
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 16px;
+    object-fit: cover;
+    position: relative; z-index: 1;
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .about-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--card) 100%);
+    border-radius: 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .about-photo-placeholder svg { opacity: 0.3; }
+  .about-photo-placeholder span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+
+  .about-text .section-title { margin-bottom: 20px; }
+  .about-body { color: var(--gray); line-height: 1.75; margin-bottom: 20px; }
+  .about-body strong { color: var(--white); }
+  .tech-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 28px;
+  }
+  .chip {
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    background: var(--goldt);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Experience ── */
+  #experience { max-width: 900px; margin: 0 auto; padding: 100px 60px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta { padding-top: 4px; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .exp-company {
+    font-size: 13px; color: var(--gray);
+    font-style: italic;
+  }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .exp-desc { color: var(--gray); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .exp-tag {
+    padding: 3px 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Projects ── */
+  #projects { background: var(--navy2); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    border-color: rgba(201,168,76,0.3);
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .card-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--gold);
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-eyebrow::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: var(--gold);
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 20px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .card-desc { color: var(--gray); font-size: 13.5px; line-height: 1.7; margin-bottom: 20px; }
+  .card-features { list-style: none; margin-bottom: 20px; }
+  .card-features li {
+    font-size: 13px; color: var(--gray);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .card-features li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 11px;
+  }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .card-tag {
+    padding: 3px 9px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--gold);
+  }
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .card-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold);
+    text-decoration: none;
+    margin-top: 16px;
+    letter-spacing: 0.06em;
+    transition: gap 0.2s;
+  }
+  .card-link:hover { gap: 10px; }
+
+  /* ── Skills ── */
+  #skills { max-width: 1100px; margin: 0 auto; padding: 100px 60px; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-group-title span { font-size: 18px; }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 13px; color: var(--gray);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-family: 'DM Mono', monospace;
+  }
+  .skill-list li:last-child { border-bottom: none; }
+
+  /* ── Contact ── */
+  #contact {
+    background: var(--navy2);
+    text-align: center;
+  }
+  .contact-inner { max-width: 620px; margin: 0 auto; }
+  .contact-inner .section-title { font-size: clamp(36px, 5vw, 60px); }
+  .contact-inner .section-sub { margin: 16px auto 40px; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+    background: var(--goldt);
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 30px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gray);
+  }
+  .footer-copy strong { color: var(--gold); }
+
+  /* ── Scroll reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section, #experience, #skills { padding: 70px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 10px; text-align: center; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor-dot" id="dot"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">T.OLADEJO</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="orb-1 hero-orb"></div>
+  <div class="orb-2 hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for opportunities</div>
+    <h1 class="hero-name">
+      <span class="gold">ML / AI</span><br>
+      <span class="outline">ENGINEER</span><br>
+      <span>& BUILDER</span>
+    </h1>
+    <p class="hero-tagline">
+      I'm <strong>Timilehin Oladejo</strong> — I build production-grade AI systems
+      that actually ship. From real-time CV pipelines and multi-agent LLM platforms
+      to agentic legal OS and 3D reconstruction tools.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-gold">View Projects →</a>
+      <a href="#contact" class="btn btn-outline">Let's Talk</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Building</div>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">AI Projects Shipped</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Problems to Solve</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-photo-placeholder">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="24" r="12" stroke="#c9a84c" stroke-width="2"/>
+          <path d="M8 56c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>timilehin oladejo</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">I turn hard problems into <span style="color:var(--gold)">working AI</span></h2>
+      <p class="about-body">
+        Based in <strong>Lagos, Nigeria</strong>, I'm a Machine Learning / AI Engineer with
+        5+ years of experience shipping real systems — not demos. I specialise in the messy,
+        satisfying work of taking a problem from whiteboard to production endpoint.
+      </p>
+      <p class="about-body">
+        My work spans <strong>real-time computer vision</strong> for construction and retail,
+        <strong>multi-agent LLM platforms</strong> for legal professionals and storytellers,
+        <strong>agentic chatbots</strong> deployed at scale, and <strong>3D reconstruction
+        pipelines</strong> for fashion and agriculture.
+      </p>
+      <p class="about-body">
+        Currently an AI Engineer at <strong>Peepalytics AI (USA, Remote)</strong> — and always
+        building something on the side.
+      </p>
+      <div class="tech-chips">
+        <span class="chip">Python</span>
+        <span class="chip">PyTorch</span>
+        <span class="chip">LangChain</span>
+        <span class="chip">LangGraph</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">OpenCV</span>
+        <span class="chip">Docker</span>
+        <span class="chip">AWS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've Worked</h2>
+
+  <div class="exp-item reveal">
+    <div class="exp-meta">
+      <div class="exp-date">MAY 2025 — PRESENT</div>
+      <div class="exp-company">Peepalytics AI · USA, Remote</div>
+    </div>
+    <div>
+      <div class="exp-role">AI Engineer</div>
+      <p class="exp-desc">
+        Building production computer vision pipelines and agentic AI systems. Shipped a real-time
+        idle worker detection system for construction sites, a retail suspicious activity detector,
+        an on-chain Web3 compensation pipeline with an LLM chatbot, and an automated ETL
+        infrastructure serving downstream ML workflows.
+      </p>
+      <div class="exp-tags">
+        <span class="exp-tag">YOLOv8</span>
+        <span class="exp-tag">OpenCV</span>
+        <span class="exp-tag">LangGraph</span>
+        <span class="exp-tag">FastAPI</span>
+        <span class="exp-tag">Web3</span>
+        <span class="exp-tag">ETL</span>
+        <span class="exp-tag">Docker</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item reveal">
+    <div class="exp-meta">
+      <div class="exp-date">2020 — PRESENT</div>
+      <div class="exp-company">Freelancer · Remote</div>
+    </div>
+    <div>
+      <div class="exp-role">Machine Learning Engineer</div>
+      <p class="exp-desc">
+        Delivered end-to-end AI projects across NLP, computer vision, 3D reconstruction, agentic
+        systems, and recommendation engines for clients in legal tech, fashion, real estate, and
+        agriculture. Every project ships with a real deployment endpoint — FastAPI, Flask, or Gradio.
+      </p>
+      <div class="exp-tags">
+        <span class="exp-tag">LangChain</span>
+        <span class="exp-tag">PyTorch3D</span>
+        <span class="exp-tag">TensorFlow</span>
+        <span class="exp-tag">Open3D</span>
+        <span class="exp-tag">Flask</span>
+        <span class="exp-tag">Gradio</span>
+        <span class="exp-tag">RAG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div style="max-width:1300px;margin:0 auto">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Things I've Built</h2>
+    <p class="section-sub">A selection of production projects, personal systems, and research work.</p>
+
+    <div class="projects-grid">
+
+      <!-- LexForge — featured -->
+      <div class="project-card featured reveal">
+        <div>
+          <span class="card-icon">⚖️</span>
+          <div class="card-eyebrow">FEATURED · PERSONAL PROJECT</div>
+          <h3 class="card-title">LexForge — AI Legal Operating System</h3>
+          <p class="card-desc">
+            A comprehensive legal OS fusing AI-driven adversarial intelligence,
+            blockchain-secured workflows, court-integrated automation, and
+            provenance-verified retrieval into a single defensible platform for
+            legal professionals across US, UK, EU, Canada, and Australia.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">LangGraph</span>
+            <span class="card-tag">Multi-Agent</span>
+            <span class="card-tag">Blockchain</span>
+            <span class="card-tag">RAG</span>
+            <span class="card-tag">FastAPI</span>
+            <span class="card-tag">Federated Learning</span>
+          </div>
+        </div>
+        <div>
+          <ul class="card-features">
+            <li>Dynamic knowledge graphs simulate opposing counsel's arguments and predict case outcomes with probability scores</li>
+            <li>Multimodal evidence processing (PDFs, video, images) with deepfake detection and cryptographic citation hashing</li>
+            <li>Auto-generates court-formatted pleadings per local jurisdiction rules with one-click e-filing</li>
+            <li>Blockchain-backed encrypted vaults for privileged data with immutable access audit logs</li>
+            <li>Federated multi-agent architecture supporting firm-specific fine-tuning and peer-verified knowledge contributions</li>
+          </ul>
+          <a href="https://github.com/DevTimlas" target="_blank" class="card-link">View on GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- OpenStudio -->
+      <div class="project-card reveal">
+        <span class="card-icon">🎬</span>
+        <div class="card-eyebrow">PERSONAL PROJECT</div>
+        <h3 class="card-title">OpenStudio — Multi-Agent Storytelling</h3>
+        <p class="card-desc">
+          Four specialised AI agents — Plotter, Writer, Editor, World Builder —
+          collaborate to produce publication-quality narratives. Real-time
+          multi-user sessions with version control.
+        </p>
+        <ul class="card-features">
+          <li>Intelligent task routing and dependency management between agents</li>
+          <li>Customisable pipelines: genre, tone, style, agent participation</li>
+          <li>Dual LLM backend: OpenAI GPT-4 and Groq Llama for flexibility</li>
+          <li>Role-based access control with collaborative change tracking</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">LangChain</span>
+          <span class="card-tag">FastAPI</span>
+          <span class="card-tag">OpenAI</span>
+          <span class="card-tag">Groq</span>
+          <span class="card-tag">Multi-Agent</span>
+        </div>
+      </div>
+
+      <!-- Loggworks -->
+      <div class="project-card reveal">
+        <span class="card-icon">🔧</span>
+        <div class="card-eyebrow">PERSONAL PROJECT</div>
+        <h3 class="card-title">Loggworks — Agentic Job Manager</h3>
+        <p class="card-desc">
+          Natural language job management chatbot that understands commands like
+          "reschedule the morning job to 3pm" with full conversational context.
+          Built on an agent-based architecture for intelligent task execution.
+        </p>
+        <ul class="card-features">
+          <li>Structured LoggworksCommand extraction via LangChain + Pydantic</li>
+          <li>ConversationBufferMemory for multi-turn context ("cancel it")</li>
+          <li>Gradio web interface; PostgreSQL migration roadmap from CSV</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">LangChain</span>
+          <span class="card-tag">GPT-4o-mini</span>
+          <span class="card-tag">Pydantic</span>
+          <span class="card-tag">Gradio</span>
+        </div>
+      </div>
+
+      <!-- Peepalytics CV Projects -->
+      <div class="project-card reveal">
+        <span class="card-icon">🏗️</span>
+        <div class="card-eyebrow">PEEPALYTICS AI</div>
+        <h3 class="card-title">Construction Idle Worker Detection</h3>
+        <p class="card-desc">
+          Real-time CV pipeline monitoring live CCTV feeds on construction sites,
+          classifying each worker frame-by-frame as active or idle with timestamp
+          logging and productivity reporting.
+        </p>
+        <ul class="card-features">
+          <li>YOLOv8 person detection + custom PyTorch activity classifier</li>
+          <li>FastAPI dashboard for site manager oversight</li>
+          <li>Per-shift productivity reports with idle event logs</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">YOLOv8</span>
+          <span class="card-tag">OpenCV</span>
+          <span class="card-tag">PyTorch</span>
+          <span class="card-tag">FastAPI</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="card-icon">🛍️</span>
+        <div class="card-eyebrow">PEEPALYTICS AI</div>
+        <h3 class="card-title">Retail Suspicious Activity Detection</h3>
+        <p class="card-desc">
+          Live retail surveillance pipeline detecting loitering, shelf-tampering,
+          and item concealment in real time — with instant WebSocket alerts and
+          annotated frame evidence logging.
+        </p>
+        <ul class="card-features">
+          <li>Fine-tuned deep learning action-recognition model on OpenCV frames</li>
+          <li>WebSocket push alerts to security staff + evidence snapshots</li>
+          <li>Gradio live-feed monitoring interface; Dockerised deployment</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">Deep Learning</span>
+          <span class="card-tag">OpenCV</span>
+          <span class="card-tag">WebSocket</span>
+          <span class="card-tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="card-icon">👗</span>
+        <div class="card-eyebrow">FREELANCE</div>
+        <h3 class="card-title">2D → 3D Garment Pipeline</h3>
+        <p class="card-desc">
+          Takes a single 2D photo of a person or garment and reconstructs a
+          detailed 3D mesh for virtual try-on — from depth estimation to
+          differentiable mesh refinement.
+        </p>
+        <ul class="card-features">
+          <li>Monocular depth estimation → PyTorch3D mesh refinement</li>
+          <li>Open3D point-cloud post-processing and garment visualisation</li>
+          <li>Docker containerised; FastAPI endpoint for e-commerce integration</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">PyTorch3D</span>
+          <span class="card-tag">Open3D</span>
+          <span class="card-tag">Docker</span>
+          <span class="card-tag">FastAPI</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="card-icon">🌾</span>
+        <div class="card-eyebrow">FREELANCE</div>
+        <h3 class="card-title">Silo Volume Estimator</h3>
+        <p class="card-desc">
+          Python 3D point-cloud pipeline for grain storage facilities — ingests
+          LiDAR / structured-light scans, reconstructs grain surface mesh, and
+          computes fill volume via numerical integration.
+        </p>
+        <ul class="card-features">
+          <li>Open3D denoising + Poisson surface reconstruction</li>
+          <li>JSON report with volume estimates and confidence bounds</li>
+          <li>Non-invasive, fully automated inventory tracking</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">Open3D</span>
+          <span class="card-tag">NumPy</span>
+          <span class="card-tag">Point Cloud</span>
+          <span class="card-tag">Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="card-icon">⚽</span>
+        <div class="card-eyebrow">PERSONAL PROJECT</div>
+        <h3 class="card-title">Sport AI — Prediction Engine</h3>
+        <p class="card-desc">
+          Agentic sports prediction system autonomously retrieving live data,
+          processing contextual signals, and generating match outcome
+          probabilities with a Flask API and Gradio dashboard.
+        </p>
+        <ul class="card-features">
+          <li>LangChain autonomous data retrieval and reasoning chains</li>
+          <li>Ensemble ML model with contextual feature engineering</li>
+          <li>Flask prediction API + Gradio interactive dashboard</li>
+        </ul>
+        <div class="card-tags">
+          <span class="card-tag">LangChain</span>
+          <span class="card-tag">Flask</span>
+          <span class="card-tag">Gradio</span>
+          <span class="card-tag">ML</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <p class="section-label">Technical Skills</p>
+  <h2 class="section-title">My Toolkit</h2>
+  <p class="section-sub">Technologies I reach for when building real systems.</p>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title"><span>🧠</span> ML & Deep Learning</div>
+      <ul class="skill-list">
+        <li>CNNs / RNNs / Transformers</li>
+        <li>Computer Vision (YOLOv8, OpenCV)</li>
+        <li>NLP & Text Classification</li>
+        <li>Time Series Forecasting</li>
+        <li>Reinforcement Learning</li>
+        <li>Federated Learning</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span>🤖</span> Agentic AI & LLMs</div>
+      <ul class="skill-list">
+        <li>LangChain / LangGraph</li>
+        <li>CrewAI / Autogen</li>
+        <li>OpenAI API / Groq / Gemini / Llama</li>
+        <li>RAG Pipelines + Vector Stores</li>
+        <li>Multi-Agent Orchestration</li>
+        <li>Tool-calling & Memory</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span>🔬</span> Frameworks</div>
+      <ul class="skill-list">
+        <li>PyTorch / TensorFlow / Keras</li>
+        <li>Hugging Face Transformers</li>
+        <li>PyTorch3D / Open3D</li>
+        <li>Scikit-learn</li>
+        <li>MediaPipe</li>
+        <li>Tesseract / EasyOCR</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span>🚀</span> Backend & Deployment</div>
+      <ul class="skill-list">
+        <li>FastAPI / Flask / Django</li>
+        <li>Gradio Interfaces</li>
+        <li>WebSocket APIs</li>
+        <li>Docker / Kubernetes</li>
+        <li>Terraform + GitHub Actions CI/CD</li>
+        <li>Gunicorn / Uvicorn</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span>⚙️</span> Data Engineering</div>
+      <ul class="skill-list">
+        <li>Python / Pandas / NumPy</li>
+        <li>SQLAlchemy / SQL / PostgreSQL</li>
+        <li>ETL Pipeline Design</li>
+        <li>Data Validation & Cleaning</li>
+        <li>Web3 / On-chain Data</li>
+        <li>LiDAR / Point Cloud Processing</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span>☁️</span> Cloud & Infrastructure</div>
+      <ul class="skill-list">
+        <li>AWS (EC2, S3, Lambda)</li>
+        <li>Google Cloud Platform</li>
+        <li>Microsoft Azure</li>
+        <li>Blockchain Integrations</li>
+        <li>Microservices Architecture</li>
+        <li>Container Orchestration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's Build Something</h2>
+    <p class="section-sub">
+      Open to roles, freelance projects, and interesting conversations about AI.
+      Reach out — I respond quickly.
+    </p>
+    <a href="mailto:devtimlas@gmail.com" class="btn btn-gold" style="display:inline-flex;margin-bottom:32px">
+      Send an Email →
+    </a>
+    <div class="contact-links">
+      <a href="https://github.com/DevTimlas" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:timilehinoladejo@yahoo.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        Yahoo Mail
+      </a>
+      <a href="tel:+2349165468853" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        +234 916 546 8853
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-copy">© 2025 <strong>Timilehin Oladejo</strong>. Built from scratch.</div>
+  <div class="footer-copy">Lagos, Nigeria · Remote-first</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const dot = document.getElementById('dot');
+  const ring = document.getElementById('ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width='48px'; ring.style.height='48px'; ring.style.opacity='1'; });
+    el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; ring.style.opacity='0.6'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+    });
+  });
+</script>
+</body>
+</html>
