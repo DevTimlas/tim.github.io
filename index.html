@@ -1,1048 +1,716 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Timilehin Oladejo — ML / AI Engineer</title>
+<title>Timilehin Oladejo Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-  :root {
-    --navy:   #0d1b2a;
-    --navy2:  #122338;
-    --gold:   #c9a84c;
-    --goldt:  rgba(201,168,76,0.15);
-    --white:  #f4f1eb;
-    --gray:   #8a9bb0;
-    --card:   #111e2d;
-    --border: rgba(201,168,76,0.18);
-    --glow:   rgba(201,168,76,0.08);
-  }
+/* Layout: a full-screen deck. One native horizontal scroller, one slide per screen, prev/next bar below. */
+:root{
+  --bg:#F4F6FB; --surface:#FFFFFF; --surface2:#E9EEFA; --fg:#0E1A33; --muted:#53607B; --line:#D9E0EF;
+  --accent:#2F5BFF; --on-accent:#FFFFFF; --accent-soft:#E3EAFF;
+  --teal:#0E9F85; --teal-soft:#D8F3EC; --violet:#6B3FF0; --violet-soft:#ECE6FF;
+  --amber:#C9810A; --amber-soft:#FCEFD3; --rose:#D83A41; --rose-soft:#FBE3E4;
+  --road:#2B3550; --sky:#DCE5F8; --shadow:0 24px 50px -34px rgba(14,26,51,.45);
+  --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1226; --surface:#121D38; --surface2:#1A2849; --fg:#EEF2FB; --muted:#9DAACA; --line:#263760;
+  --accent:#7794FF; --on-accent:#0A1226; --accent-soft:#1B2A57;
+  --teal:#2FD0AE; --teal-soft:#10353A; --violet:#A98DFF; --violet-soft:#2A2158;
+  --amber:#F5B13D; --amber-soft:#3A2D12; --rose:#FF7076; --rose-soft:#3C1A25;
+  --road:#0C1428; --sky:#18284A; --shadow:0 24px 50px -34px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1226; --surface:#121D38; --surface2:#1A2849; --fg:#EEF2FB; --muted:#9DAACA; --line:#263760;
+  --accent:#7794FF; --on-accent:#0A1226; --accent-soft:#1B2A57;
+  --teal:#2FD0AE; --teal-soft:#10353A; --violet:#A98DFF; --violet-soft:#2A2158;
+  --amber:#F5B13D; --amber-soft:#3A2D12; --rose:#FF7076; --rose-soft:#3C1A25;
+  --road:#0C1428; --sky:#18284A; --shadow:0 24px 50px -34px rgba(0,0,0,.8); color-scheme:dark}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
-  html { scroll-behavior: smooth; }
+.app{height:100%;display:flex;flex-direction:column;min-width:0}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-  body {
-    background: var(--navy);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
-    overflow-x: hidden;
-    cursor: none;
-  }
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;flex:none;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:17px;min-width:0}
+.brand svg{flex:none}
+.brand small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--muted);padding-left:12px;border-left:1px solid var(--line);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.small{min-height:38px;padding:0 16px;font-size:14px}
 
-  /* ── Custom cursor ── */
-  .cursor-dot {
-    width: 8px; height: 8px;
-    background: var(--gold);
-    border-radius: 50%;
-    position: fixed; top: 0; left: 0;
-    pointer-events: none; z-index: 9999;
-    transform: translate(-50%,-50%);
-    transition: transform 0.08s;
-  }
-  .cursor-ring {
-    width: 32px; height: 32px;
-    border: 1.5px solid var(--gold);
-    border-radius: 50%;
-    position: fixed; top: 0; left: 0;
-    pointer-events: none; z-index: 9998;
-    transform: translate(-50%,-50%);
-    transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
-    opacity: 0.6;
-  }
-  body:hover .cursor-ring { opacity: 0.6; }
+/* deck */
+.deck{flex:1;min-height:0;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.inner{max-width:1200px;margin:0 auto;min-height:100%;padding-block:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:center}
+.inner.wide{grid-template-columns:minmax(0,1fr)}
+.copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,5.4vw,68px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:56ch}
+.hl{color:var(--accent)}
+.points{display:flex;flex-direction:column;gap:12px;max-width:54ch}
+.points li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;color:var(--fg)}
+.points li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:2px;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E9F85' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 12px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:13px;font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;padding-top:8px}
+.stats b{display:block;font-family:var(--display);font-size:22px;font-weight:700}
+.stats span{font-size:14px;color:var(--muted)}
 
-  /* ── Noise overlay ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 1; opacity: 0.4;
-  }
+/* panels (the "screens" shown for each project) */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ex{font-size:12px;font-weight:600;color:var(--muted);background:var(--surface2);padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.visual{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cap{font-size:13px;color:var(--muted)}
 
-  /* ── Nav ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 20px 60px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, transparent 100%);
-    backdrop-filter: blur(4px);
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 16px;
-    letter-spacing: 0.12em;
-    color: var(--gold);
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 36px; list-style: none; }
-  .nav-links a {
-    color: var(--gray); font-size: 13px; text-decoration: none;
-    font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--white); }
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4}
+.msg.u{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:4px}
+.ticket{border:1px solid var(--teal);background:var(--teal-soft);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.ticket b{grid-column:1/-1;color:var(--teal);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ticket span{color:var(--muted)}
+.flag{display:flex;gap:10px;align-items:center;border:1px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:10px 14px;font-size:14px}
 
-  /* ── Hero ── */
-  #hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 120px 60px 80px;
-    position: relative;
-    overflow: hidden;
-  }
+/* invoice */
+.docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.box{border:2px solid var(--c);border-radius:8px;padding:10px 8px 6px;position:relative;font-weight:600;margin-top:6px}
+.box em{position:absolute;top:-10px;left:8px;font-style:normal;font-size:10px;line-height:1.5;letter-spacing:.05em;padding:0 6px;border-radius:4px;color:var(--on-accent);background:var(--c);white-space:nowrap}
+.t-b{--c:var(--accent)}.t-g{--c:var(--teal)}.t-v{--c:var(--violet)}.t-a{--c:var(--amber)}.t-r{--c:var(--rose)}
+.fields{display:flex;flex-direction:column;font-size:13px}
+.fields div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fields span{color:var(--muted)}.fields b{text-align:right}
+.csv{background:var(--fg);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:12px;overflow-x:auto;white-space:nowrap}
 
-  .hero-grid-bg {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-    opacity: 0.4;
-  }
+/* search */
+.sbar{display:flex;align-items:center;gap:10px;border:2px solid var(--accent);border-radius:999px;padding:11px 16px;font-weight:500;font-size:15px}
+.res{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px}
+.res .th{height:64px;border-radius:10px;display:grid;place-items:center}
+.res b{display:block;font-family:var(--display);font-size:17px}
+.res span{font-size:13px;color:var(--muted)}
+.price{color:var(--accent);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.tag.g{background:var(--teal-soft);color:var(--teal)}.tag.v{background:var(--violet-soft);color:var(--violet)}
 
-  .hero-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-  }
-  .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%); top: -100px; right: -100px; }
-  .orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(30,80,140,0.3), transparent 70%); bottom: 0; left: 100px; }
+/* predictions */
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gauge{border:1px solid var(--line);border-radius:16px;padding:16px}
+.gauge small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.gauge strong{display:block;font-family:var(--display);font-size:52px;line-height:1.1;margin:6px 0}
+.gauge strong i{font-style:normal;font-size:24px}
+.meter{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.meter b{display:block;height:100%;border-radius:999px}
+.hist{display:flex;flex-direction:column}
+.hist div{display:grid;grid-template-columns:1.1fr 1fr .9fr .5fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.hist div span{color:var(--muted)}
 
-  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+/* try on */
+.shots{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.shots .a{aspect-ratio:958/354;object-position:0 50%;height:auto}
+.shot-b{grid-column:2;grid-row:1/3;aspect-ratio:1}
+.shots .wide{grid-column:1/-1}
 
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--goldt);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 6px 14px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gold);
-    letter-spacing: 0.1em;
-    margin-bottom: 28px;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-    animation: pulse 2s ease infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.7); }
-  }
+/* video timeline */
+.tl{display:flex;flex-direction:column;gap:12px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.lane{display:flex;gap:4px;height:42px}
+.lane i{border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden}
+.lk{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.br{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+.au{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
 
-  h1.hero-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(48px, 8vw, 88px);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    animation: fadeUp 0.8s 0.1s ease both;
-  }
-  h1.hero-name .gold { color: var(--gold); }
-  h1.hero-name .outline {
-    -webkit-text-stroke: 1.5px var(--white);
-    color: transparent;
-  }
+/* svg scenes */
+.scene{width:100%;height:auto;display:block;border-radius:14px}
+.s-sky{fill:var(--sky)}.s-bld{fill:var(--surface2)}.s-road{fill:var(--road)}.s-line{stroke:var(--line);stroke-width:3}.s-ln{stroke:var(--muted);stroke-width:4;stroke-dasharray:14 12}
+.s-lab{font:700 13px var(--body)}
+.s-body{fill:var(--surface)}.s-glass{fill:var(--accent-soft)}
+.s-fg{stroke:var(--fg);fill:none;stroke-width:3;stroke-linecap:round}
+.s-head{fill:var(--fg)}
 
-  .hero-tagline {
-    margin-top: 24px;
-    font-size: 17px;
-    color: var(--gray);
-    max-width: 560px;
-    line-height: 1.7;
-    animation: fadeUp 0.8s 0.2s ease both;
-  }
-  .hero-tagline strong { color: var(--white); font-weight: 500; }
+/* tiles */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tile p{color:var(--muted);font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile .for{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+.head-block{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;max-width:62ch}
+.inner.wide h2{font-size:clamp(28px,3.2vw,40px)}
+#who .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 
-  .hero-cta {
-    margin-top: 44px;
-    display: flex; gap: 16px; flex-wrap: wrap;
-    animation: fadeUp 0.8s 0.3s ease both;
-  }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 28px;
-    border-radius: 6px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px; letter-spacing: 0.08em;
-    text-decoration: none;
-    cursor: none;
-    transition: all 0.2s;
-  }
-  .btn-gold {
-    background: var(--gold); color: var(--navy);
-    font-weight: 500;
-  }
-  .btn-gold:hover { background: #dbb95a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
-  .btn-outline {
-    border: 1px solid var(--border);
-    color: var(--white);
-    background: transparent;
-  }
-  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.step .n{font-family:var(--display);font-weight:700;font-size:15px;color:var(--on-accent);background:var(--accent);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.step p{color:var(--muted);font-size:15px}
+.skills{display:flex;flex-direction:column;gap:14px}
+.skills h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--body);font-weight:600;margin-bottom:8px}
+.chip.s{background:var(--accent-soft);color:var(--accent)}
 
-  .hero-stats {
-    margin-top: 60px;
-    display: flex; gap: 48px;
-    animation: fadeUp 0.8s 0.4s ease both;
-  }
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 36px; font-weight: 800;
-    color: var(--gold);
-    line-height: 1;
-  }
-  .stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; font-family: 'DM Mono', monospace; }
+/* contact */
+.contact-list{display:flex;flex-direction:column;gap:12px}
+.crow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.crow .v{font-weight:600;overflow-wrap:anywhere}
+.crow small{display:block;color:var(--muted);font-size:12px;font-weight:500}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* bottom bar */
+.bar{flex:none;display:flex;align-items:center;gap:14px;min-height:72px;border-top:1px solid var(--line);padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:var(--bg)}
+.nav{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none;transition:background .15s,border-color .15s}
+.nav:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.nav:disabled{opacity:.35;cursor:default}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.now{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.now span{color:var(--muted);font-weight:500;margin-right:8px;font-variant-numeric:tabular-nums}
+.pager{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pager button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+.pager button[aria-current="true"]{width:26px;background:var(--accent)}
 
-  /* ── Sections ── */
-  section { padding: 100px 60px; }
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gold);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-  .section-sub {
-    color: var(--gray);
-    max-width: 540px;
-    margin-bottom: 60px;
-    font-size: 15px;
-  }
-
-  /* ── About ── */
-  #about { background: var(--navy2); }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .about-img-wrap {
-    position: relative;
-  }
-  .about-img-wrap::before {
-    content: '';
-    position: absolute;
-    inset: -16px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    transform: rotate(2deg);
-  }
-  .about-img-wrap::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    background: var(--goldt);
-    border-radius: 16px;
-    transform: rotate(-1deg);
-  }
-  .about-photo {
-    width: 100%;
-    aspect-ratio: 4/5;
-    border-radius: 16px;
-    object-fit: cover;
-    position: relative; z-index: 1;
-    background: var(--card);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  .about-photo-placeholder {
-    width: 100%; height: 100%;
-    background: linear-gradient(135deg, var(--navy2) 0%, var(--card) 100%);
-    border-radius: 16px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 12px;
-    position: relative; z-index: 1;
-  }
-  .about-photo-placeholder svg { opacity: 0.3; }
-  .about-photo-placeholder span {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gray);
-    letter-spacing: 0.1em;
-  }
-
-  .about-text .section-title { margin-bottom: 20px; }
-  .about-body { color: var(--gray); line-height: 1.75; margin-bottom: 20px; }
-  .about-body strong { color: var(--white); }
-  .tech-chips {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-top: 28px;
-  }
-  .chip {
-    padding: 5px 12px;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gold);
-    background: var(--goldt);
-    letter-spacing: 0.05em;
-  }
-
-  /* ── Experience ── */
-  #experience { max-width: 900px; margin: 0 auto; padding: 100px 60px; }
-  .exp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 40px;
-    padding: 40px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .exp-item:last-child { border-bottom: none; }
-  .exp-meta { padding-top: 4px; }
-  .exp-date {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gold);
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-  }
-  .exp-company {
-    font-size: 13px; color: var(--gray);
-    font-style: italic;
-  }
-  .exp-role {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700; font-size: 20px;
-    margin-bottom: 12px;
-  }
-  .exp-desc { color: var(--gray); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
-  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .exp-tag {
-    padding: 3px 10px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 4px;
-    font-family: 'DM Mono', monospace;
-    font-size: 10px; color: var(--gray);
-    letter-spacing: 0.05em;
-  }
-
-  /* ── Projects ── */
-  #projects { background: var(--navy2); }
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 24px;
-    max-width: 1300px;
-    margin: 0 auto;
-  }
-  .project-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
-  }
-  .project-card:hover::before { transform: scaleX(1); }
-  .project-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    border-color: rgba(201,168,76,0.3);
-  }
-  .project-card.featured {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-  .card-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px; color: var(--gold);
-    letter-spacing: 0.14em;
-    margin-bottom: 12px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .card-eyebrow::before {
-    content: '';
-    width: 16px; height: 1px;
-    background: var(--gold);
-  }
-  .card-title {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700; font-size: 20px;
-    margin-bottom: 12px;
-    line-height: 1.2;
-  }
-  .card-desc { color: var(--gray); font-size: 13.5px; line-height: 1.7; margin-bottom: 20px; }
-  .card-features { list-style: none; margin-bottom: 20px; }
-  .card-features li {
-    font-size: 13px; color: var(--gray);
-    padding: 5px 0;
-    padding-left: 16px;
-    position: relative;
-    line-height: 1.5;
-  }
-  .card-features li::before {
-    content: '→';
-    position: absolute; left: 0;
-    color: var(--gold); font-size: 11px;
-  }
-  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .card-tag {
-    padding: 3px 9px;
-    background: rgba(201,168,76,0.08);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: 4px;
-    font-family: 'DM Mono', monospace;
-    font-size: 10px; color: var(--gold);
-  }
-  .card-icon {
-    font-size: 32px;
-    margin-bottom: 16px;
-    display: block;
-  }
-  .card-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gold);
-    text-decoration: none;
-    margin-top: 16px;
-    letter-spacing: 0.06em;
-    transition: gap 0.2s;
-  }
-  .card-link:hover { gap: 10px; }
-
-  /* ── Skills ── */
-  #skills { max-width: 1100px; margin: 0 auto; padding: 100px 60px; }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .skill-group {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-  }
-  .skill-group-title {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700; font-size: 14px;
-    color: var(--gold);
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .skill-group-title span { font-size: 18px; }
-  .skill-list { list-style: none; }
-  .skill-list li {
-    font-size: 13px; color: var(--gray);
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-    font-family: 'DM Mono', monospace;
-  }
-  .skill-list li:last-child { border-bottom: none; }
-
-  /* ── Contact ── */
-  #contact {
-    background: var(--navy2);
-    text-align: center;
-  }
-  .contact-inner { max-width: 620px; margin: 0 auto; }
-  .contact-inner .section-title { font-size: clamp(36px, 5vw, 60px); }
-  .contact-inner .section-sub { margin: 16px auto 40px; }
-  .contact-links {
-    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
-    margin-top: 20px;
-  }
-  .contact-link {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 24px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--white);
-    text-decoration: none;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    transition: all 0.2s;
-  }
-  .contact-link:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-    transform: translateY(-2px);
-    background: var(--goldt);
-  }
-
-  /* ── Footer ── */
-  footer {
-    padding: 30px 60px;
-    border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .footer-copy {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px; color: var(--gray);
-  }
-  .footer-copy strong { color: var(--gold); }
-
-  /* ── Scroll reveal ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    section, #experience, #skills { padding: 70px 24px; }
-    #hero { padding: 100px 24px 60px; }
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .exp-item { grid-template-columns: 1fr; gap: 8px; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 10px; text-align: center; }
-    .hero-stats { gap: 24px; flex-wrap: wrap; }
-  }
+@media (max-width:860px){
+  .inner{grid-template-columns:minmax(0,1fr);align-content:start;gap:28px}
+  .brand small{display:none}
+}
+@media (max-width:480px){
+  .docs{grid-template-columns:minmax(0,1fr)}
+  .gauges{grid-template-columns:minmax(0,1fr)}
+  .hist div{grid-template-columns:1fr 1fr .9fr .4fr}
+  .pager button{width:7px;height:7px}.pager button[aria-current="true"]{width:18px}
+  .crow{grid-template-columns:40px minmax(0,1fr)}.crow .btn{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slide.on .visual,.slide.on .copy{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+  .slide.on .visual{animation-delay:.08s}
+  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.tile,.btn{transition:none}}
 </style>
-</head>
-<body>
 
-<!-- Cursor -->
-<div class="cursor-dot" id="dot"></div>
-<div class="cursor-ring" id="ring"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
 
-<!-- Nav -->
-<nav>
-  <a href="#" class="nav-logo">T.OLADEJO</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- Hero -->
-<section id="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="orb-1 hero-orb"></div>
-  <div class="orb-2 hero-orb"></div>
-  <div class="hero-content">
-    <div class="hero-badge">Available for opportunities</div>
-    <h1 class="hero-name">
-      <span class="gold">ML / AI</span><br>
-      <span class="outline">ENGINEER</span><br>
-      <span>& BUILDER</span>
-    </h1>
-    <p class="hero-tagline">
-      I'm <strong>Timilehin Oladejo</strong> — I build production-grade AI systems
-      that actually ship. From real-time CV pipelines and multi-agent LLM platforms
-      to agentic legal OS and 3D reconstruction tools.
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-gold">View Projects →</a>
-      <a href="#contact" class="btn btn-outline">Let's Talk</a>
+<div class="app">
+  <header class="top gutter">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M16 5L5 26h22z"/><circle cx="16" cy="5" r="2.6" fill="var(--accent)"/><circle cx="5" cy="26" r="2.6" fill="var(--accent)"/><circle cx="27" cy="26" r="2.6" fill="var(--accent)"/></svg>
+      <span>Timilehin Oladejo</span><small>AI &amp; Machine Learning Engineer</small>
     </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">5+</div>
-        <div class="stat-label">Years Building</div>
-      </div>
-      <div>
-        <div class="stat-num">15+</div>
-        <div class="stat-label">AI Projects Shipped</div>
-      </div>
-      <div>
-        <div class="stat-num">∞</div>
-        <div class="stat-label">Problems to Solve</div>
-      </div>
-    </div>
-  </div>
-</section>
+    <button class="btn primary small" data-go="contact">Get in touch</button>
+  </header>
 
-<!-- About -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-img-wrap">
-      <div class="about-photo-placeholder">
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="24" r="12" stroke="#c9a84c" stroke-width="2"/>
-          <path d="M8 56c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span>timilehin oladejo</span>
-      </div>
-    </div>
-    <div class="about-text reveal">
-      <p class="section-label">About Me</p>
-      <h2 class="section-title">I turn hard problems into <span style="color:var(--gold)">working AI</span></h2>
-      <p class="about-body">
-        Based in <strong>Lagos, Nigeria</strong>, I'm a Machine Learning / AI Engineer with
-        5+ years of experience shipping real systems — not demos. I specialise in the messy,
-        satisfying work of taking a problem from whiteboard to production endpoint.
-      </p>
-      <p class="about-body">
-        My work spans <strong>real-time computer vision</strong> for construction and retail,
-        <strong>multi-agent LLM platforms</strong> for legal professionals and storytellers,
-        <strong>agentic chatbots</strong> deployed at scale, and <strong>3D reconstruction
-        pipelines</strong> for fashion and agriculture.
-      </p>
-      <p class="about-body">
-        Currently an AI Engineer at <strong>Peepalytics AI (USA, Remote)</strong> — and always
-        building something on the side.
-      </p>
-      <div class="tech-chips">
-        <span class="chip">Python</span>
-        <span class="chip">PyTorch</span>
-        <span class="chip">LangChain</span>
-        <span class="chip">LangGraph</span>
-        <span class="chip">FastAPI</span>
-        <span class="chip">OpenCV</span>
-        <span class="chip">Docker</span>
-        <span class="chip">AWS</span>
-      </div>
-    </div>
-  </div>
-</section>
+  <main class="deck" id="deck" tabindex="0" aria-label="Portfolio slides. Use the arrow keys or the buttons below to move between them.">
 
-<!-- Experience -->
-<section id="experience">
-  <p class="section-label">Experience</p>
-  <h2 class="section-title">Where I've Worked</h2>
-
-  <div class="exp-item reveal">
-    <div class="exp-meta">
-      <div class="exp-date">MAY 2025 — PRESENT</div>
-      <div class="exp-company">Peepalytics AI · USA, Remote</div>
-    </div>
-    <div>
-      <div class="exp-role">AI Engineer</div>
-      <p class="exp-desc">
-        Building production computer vision pipelines and agentic AI systems. Shipped a real-time
-        idle worker detection system for construction sites, a retail suspicious activity detector,
-        an on-chain Web3 compensation pipeline with an LLM chatbot, and an automated ETL
-        infrastructure serving downstream ML workflows.
-      </p>
-      <div class="exp-tags">
-        <span class="exp-tag">YOLOv8</span>
-        <span class="exp-tag">OpenCV</span>
-        <span class="exp-tag">LangGraph</span>
-        <span class="exp-tag">FastAPI</span>
-        <span class="exp-tag">Web3</span>
-        <span class="exp-tag">ETL</span>
-        <span class="exp-tag">Docker</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="exp-item reveal">
-    <div class="exp-meta">
-      <div class="exp-date">2020 — PRESENT</div>
-      <div class="exp-company">Freelancer · Remote</div>
-    </div>
-    <div>
-      <div class="exp-role">Machine Learning Engineer</div>
-      <p class="exp-desc">
-        Delivered end-to-end AI projects across NLP, computer vision, 3D reconstruction, agentic
-        systems, and recommendation engines for clients in legal tech, fashion, real estate, and
-        agriculture. Every project ships with a real deployment endpoint — FastAPI, Flask, or Gradio.
-      </p>
-      <div class="exp-tags">
-        <span class="exp-tag">LangChain</span>
-        <span class="exp-tag">PyTorch3D</span>
-        <span class="exp-tag">TensorFlow</span>
-        <span class="exp-tag">Open3D</span>
-        <span class="exp-tag">Flask</span>
-        <span class="exp-tag">Gradio</span>
-        <span class="exp-tag">RAG</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Projects -->
-<section id="projects">
-  <div style="max-width:1300px;margin:0 auto">
-    <p class="section-label">Projects</p>
-    <h2 class="section-title">Things I've Built</h2>
-    <p class="section-sub">A selection of production projects, personal systems, and research work.</p>
-
-    <div class="projects-grid">
-
-      <!-- LexForge — featured -->
-      <div class="project-card featured reveal">
-        <div>
-          <span class="card-icon">⚖️</span>
-          <div class="card-eyebrow">FEATURED · PERSONAL PROJECT</div>
-          <h3 class="card-title">LexForge — AI Legal Operating System</h3>
-          <p class="card-desc">
-            A comprehensive legal OS fusing AI-driven adversarial intelligence,
-            blockchain-secured workflows, court-integrated automation, and
-            provenance-verified retrieval into a single defensible platform for
-            legal professionals across US, UK, EU, Canada, and Australia.
-          </p>
-          <div class="card-tags">
-            <span class="card-tag">LangGraph</span>
-            <span class="card-tag">Multi-Agent</span>
-            <span class="card-tag">Blockchain</span>
-            <span class="card-tag">RAG</span>
-            <span class="card-tag">FastAPI</span>
-            <span class="card-tag">Federated Learning</span>
+    <!-- 1 intro -->
+    <section class="slide gutter" id="intro" data-title="Hello">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">AI &amp; Machine Learning Engineer · Lagos</p>
+          <h1>AI that takes the <span class="hl">busywork</span> out of your day</h1>
+          <p class="lede">I build chatbots, document readers, video analytics and 3D tools for small businesses and large teams. Every project starts on your own data, so you see it work before you commit.</p>
+          <div class="cta-row">
+            <button class="btn primary" data-step="1">See the work</button>
+            <button class="btn" data-go="contact">Start a project</button>
+          </div>
+          <div class="stats">
+            <div><b>5+ years</b><span>building real systems</span></div>
+            <div><b>100+</b><span>projects built</span></div>
+            <div><b>Any industry</b><span>small teams to large organisations</span></div>
           </div>
         </div>
+        <div class="visual">
+          <div class="panel" aria-hidden="true">
+            <div class="panel-head"><div class="dots"><i></i><i></i><i></i></div><span class="ex">EXAMPLES</span></div>
+            <div class="chat" style="margin-bottom:14px">
+              <div class="msg u">Can I get a table for 4 on Saturday?</div>
+              <div class="msg b">Saturday 7:00 pm is free. Booking it now.</div>
+            </div>
+            <div class="docs">
+              <div class="sheet"><div class="box t-g"><em>Supplier</em><span style="color:var(--fg)">Northside Supplies</span></div><div class="box t-a"><em>Total</em><span style="color:var(--fg)">1,150.00</span></div></div>
+              <svg class="scene" viewBox="0 0 240 150" role="img" aria-label="Car detected at 64 kilometres per hour">
+                <rect class="s-sky" width="240" height="150"/><path class="s-road" d="M0 150L88 40h64l88 110z"/><path class="s-ln" d="M120 42v108"/>
+                <rect x="136" y="84" width="70" height="52" rx="6" fill="none" stroke="var(--teal)" stroke-width="3"/>
+                <rect x="136" y="64" width="70" height="20" rx="5" fill="var(--teal)"/><text x="171" y="78" text-anchor="middle" class="s-lab" fill="var(--on-accent)" style="font-size:11px">64 km/h</text>
+                <rect x="148" y="98" width="46" height="26" rx="6" fill="var(--accent)"/>
+              </svg>
+            </div>
+          </div>
+          <p class="cap">Swipe, tap the arrows or use the arrow keys to move through the deck.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 who -->
+    <section class="slide gutter" id="who" data-title="Who I help">
+      <div class="inner wide">
         <div>
-          <ul class="card-features">
-            <li>Dynamic knowledge graphs simulate opposing counsel's arguments and predict case outcomes with probability scores</li>
-            <li>Multimodal evidence processing (PDFs, video, images) with deepfake detection and cryptographic citation hashing</li>
-            <li>Auto-generates court-formatted pleadings per local jurisdiction rules with one-click e-filing</li>
-            <li>Blockchain-backed encrypted vaults for privileged data with immutable access audit logs</li>
-            <li>Federated multi-agent architecture supporting firm-specific fine-tuning and peer-verified knowledge contributions</li>
+          <div class="head-block">
+            <p class="eyebrow">Who I help</p>
+            <h2>If your team repeats the same task every day, a tool can do it</h2>
+            <p class="lede">The same few building blocks fit very different jobs. Here is where they tend to land.</p>
+          </div>
+          <div class="grid">
+            <article class="tile"><div class="ic"><svg><use href="#i-chat"/></svg></div><h3>Shops, restaurants and clinics</h3><p>A chatbot that answers customers, takes bookings and passes tricky requests to a person.</p><span class="for">Chatbots and agents</span></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-doc"/></svg></div><h3>Offices, law and accounts teams</h3><p>Invoices, forms and scans turned into clean, editable spreadsheets.</p><span class="for">Document AI</span></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-search"/></svg></div><h3>Property and e-commerce</h3><p>Search that understands what a buyer means and ranks listings the way they would.</p><span class="for">Smart search</span></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-cam"/></svg></div><h3>Construction, retail and transport</h3><p>Cameras that count, track and flag what matters, so nobody watches screens all day.</p><span class="for">Video analytics</span></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-cube"/></svg></div><h3>Fashion and product brands</h3><p>3D virtual try-on from a single photo, with measurements for fit.</p><span class="for">3D vision</span></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-cap"/></svg></div><h3>Students and researchers</h3><p>Final-year projects and research models, built properly and explained so you can defend them.</p><span class="for">Projects and models</span></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 chatbot -->
+    <section class="slide gutter" id="chatbot" data-title="Booking and support chatbot">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Chatbots and agents</p>
+          <h2>A front desk that never closes</h2>
+          <p class="lede">Customers message on WhatsApp, the website, Instagram or SMS. The assistant answers from the business's own documents and books straight into the schedule.</p>
+          <ul class="points">
+            <li>Reads uploaded menus, policies and price lists, and answers only from them</li>
+            <li>Checks live availability and confirms the booking in the database</li>
+            <li>Sends large or custom requests, such as a 24-guest private event, to the manager</li>
+            <li>Staff inbox and a 30-day bookings and revenue dashboard</li>
           </ul>
-          <a href="https://github.com/DevTimlas" target="_blank" class="card-link">View on GitHub ↗</a>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">PDF search</span><span class="chip">Multi-channel</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span>Booking assistant</span><span class="ex">EXAMPLE</span></div>
+            <div class="chat">
+              <div class="msg u">Hi, a table for 4 on Saturday evening?</div>
+              <div class="msg b">Saturday 7:00 pm is free. Shall I book it for 4 people?</div>
+              <div class="msg u">Yes please, under Adebayo</div>
+              <div class="ticket"><b>Booking confirmed</b><span>When</span><strong>Sat, 7:00 pm</strong><span>Guests</span><strong>4</strong><span>Name</span><strong>Adebayo</strong></div>
+              <div class="msg u">Do you cater for a private event of 24?</div>
+              <div class="flag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Large request sent to the manager for follow-up</span></div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- OpenStudio -->
-      <div class="project-card reveal">
-        <span class="card-icon">🎬</span>
-        <div class="card-eyebrow">PERSONAL PROJECT</div>
-        <h3 class="card-title">OpenStudio — Multi-Agent Storytelling</h3>
-        <p class="card-desc">
-          Four specialised AI agents — Plotter, Writer, Editor, World Builder —
-          collaborate to produce publication-quality narratives. Real-time
-          multi-user sessions with version control.
-        </p>
-        <ul class="card-features">
-          <li>Intelligent task routing and dependency management between agents</li>
-          <li>Customisable pipelines: genre, tone, style, agent participation</li>
-          <li>Dual LLM backend: OpenAI GPT-4 and Groq Llama for flexibility</li>
-          <li>Role-based access control with collaborative change tracking</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">LangChain</span>
-          <span class="card-tag">FastAPI</span>
-          <span class="card-tag">OpenAI</span>
-          <span class="card-tag">Groq</span>
-          <span class="card-tag">Multi-Agent</span>
+    <!-- 4 invoices -->
+    <section class="slide gutter" id="invoices" data-title="Invoice reader">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Document AI</p>
+          <h2>Scanned invoices to a spreadsheet</h2>
+          <p class="lede">Upload a PDF or a photo and get editable fields back, with a confidence score on each one, ready to export.</p>
+          <ul class="points">
+            <li>A custom-trained detector finds 16 kinds of invoice field before any text is read</li>
+            <li>Reading each cropped region keeps multi-column pages from scrambling</li>
+            <li>Duplicate and rule-based clean-up, then review and edit in the browser</li>
+            <li>One click to CSV for your accounting tools</li>
+          </ul>
+          <div class="chips"><span class="chip">YOLOv8</span><span class="chip">PaddleOCR</span><span class="chip">EasyOCR</span><span class="chip">Streamlit</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span>Invoice INV-20417</span><span class="ex">EXAMPLE</span></div>
+            <div class="docs">
+              <div class="sheet">
+                <div class="box t-g"><em>Supplier</em><span style="color:var(--fg)">Northside Supplies Ltd</span></div>
+                <div class="box t-b"><em>Invoice no.</em><span class="mono" style="color:var(--fg)">INV-20417</span></div>
+                <div class="box t-v"><em>Date</em><span class="mono" style="color:var(--fg)">14 Nov 2026</span></div>
+                <div class="box t-a"><em>Line items</em><span style="color:var(--fg);display:block">Cement bags · 20 · 600.00</span><span style="color:var(--fg);display:block">Delivery · 1 · 400.00</span></div>
+                <div class="box t-g"><em>Total</em><span style="color:var(--fg)">1,150.00</span></div>
+              </div>
+              <div class="fields">
+                <div><span>Supplier</span><b>Northside Supplies Ltd</b></div>
+                <div><span>Invoice no.</span><b>INV-20417</b></div>
+                <div><span>Date</span><b>14 Nov 2026</b></div>
+                <div><span>Line item</span><b>Cement bags · 600.00</b></div>
+                <div><span>Line item</span><b>Delivery · 400.00</b></div>
+                <div><span>Tax</span><b>150.00</b></div>
+                <div><span>Total</span><b>1,150.00</b></div>
+              </div>
+            </div>
+            <div class="csv mono" style="margin-top:14px">invoice_no,date,supplier,tax,total<br>INV-20417,2026-11-14,Northside Supplies Ltd,150.00,1150.00</div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Loggworks -->
-      <div class="project-card reveal">
-        <span class="card-icon">🔧</span>
-        <div class="card-eyebrow">PERSONAL PROJECT</div>
-        <h3 class="card-title">Loggworks — Agentic Job Manager</h3>
-        <p class="card-desc">
-          Natural language job management chatbot that understands commands like
-          "reschedule the morning job to 3pm" with full conversational context.
-          Built on an agent-based architecture for intelligent task execution.
-        </p>
-        <ul class="card-features">
-          <li>Structured LoggworksCommand extraction via LangChain + Pydantic</li>
-          <li>ConversationBufferMemory for multi-turn context ("cancel it")</li>
-          <li>Gradio web interface; PostgreSQL migration roadmap from CSV</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">LangChain</span>
-          <span class="card-tag">GPT-4o-mini</span>
-          <span class="card-tag">Pydantic</span>
-          <span class="card-tag">Gradio</span>
+    <!-- 5 speed + plates -->
+    <section class="slide gutter" id="speed-plates" data-title="Vehicle speed and licence plates">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Computer vision</p>
+          <h2>Vehicle speed and licence plates from ordinary CCTV</h2>
+          <p class="lede">Point it at a roadside camera and it reports each vehicle's plate and speed in km/h, with a confidence range and the evidence behind it.</p>
+          <ul class="points">
+            <li>Detects plates, reads them over several frames, and tracks each vehicle</li>
+            <li>Calibrates the road from the image itself, so pixels become metres</li>
+            <li>Every event is stored with a tamper-evident hash chain</li>
+            <li>Reviewable console with plate crops and readings</li>
+          </ul>
+          <div class="chips"><span class="chip">YOLOv9</span><span class="chip">ONNX Runtime</span><span class="chip">Homography</span><span class="chip">FastAPI</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span class="mono">roadside_cam_02 · frame 1482</span><span class="ex">EXAMPLE</span></div>
+            <svg class="scene" viewBox="0 0 480 300" role="img" aria-label="Road scene with three tracked vehicles showing plates and speeds">
+              <rect class="s-sky" width="480" height="300"/>
+              <g class="s-bld"><rect x="10" y="70" width="70" height="90"/><rect x="92" y="40" width="60" height="120"/><rect x="330" y="50" width="70" height="110"/><rect x="412" y="80" width="62" height="80"/></g>
+              <path class="s-road" d="M-10 300L200 130h80l210 170z"/><path class="s-ln" d="M240 132v170"/>
+              <g><rect x="150" y="196" width="94" height="66" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="150" y="174" width="112" height="22" rx="5" fill="var(--accent)"/><text x="206" y="190" text-anchor="middle" class="s-lab" fill="var(--on-accent)">ID 4 · 48 km/h</text><rect x="164" y="212" width="66" height="36" rx="8" class="s-body"/><rect x="182" y="238" width="30" height="9" rx="2" fill="var(--fg)"/></g>
+              <g><rect x="300" y="170" width="52" height="40" rx="6" fill="none" stroke="var(--violet)" stroke-width="3"/><rect x="300" y="150" width="86" height="20" rx="5" fill="var(--violet)"/><text x="343" y="164" text-anchor="middle" class="s-lab" fill="var(--on-accent)" style="font-size:12px">ID 9 · 71 km/h</text><rect x="309" y="181" width="34" height="20" rx="5" fill="var(--amber)"/></g>
+              <g><rect x="290" y="230" width="150" height="66" rx="8" fill="none" stroke="var(--teal)" stroke-width="3"/><rect x="290" y="208" width="112" height="22" rx="5" fill="var(--teal)"/><text x="346" y="223" text-anchor="middle" class="s-lab" fill="var(--on-accent)">ID 7 · 64 km/h</text><rect x="310" y="244" width="110" height="46" rx="10" fill="var(--accent)"/><rect x="342" y="272" width="46" height="12" rx="3" class="s-body"/></g>
+            </svg>
+            <div class="hist" style="margin-top:12px">
+              <div><b class="mono">ABC 123 DE</b><span>ID 7</span><span>64 km/h</span><span class="hl">±3</span></div>
+              <div><b class="mono">KJA 482 XY</b><span>ID 4</span><span>48 km/h</span><span class="hl">±3</span></div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Peepalytics CV Projects -->
-      <div class="project-card reveal">
-        <span class="card-icon">🏗️</span>
-        <div class="card-eyebrow">PEEPALYTICS AI</div>
-        <h3 class="card-title">Construction Idle Worker Detection</h3>
-        <p class="card-desc">
-          Real-time CV pipeline monitoring live CCTV feeds on construction sites,
-          classifying each worker frame-by-frame as active or idle with timestamp
-          logging and productivity reporting.
-        </p>
-        <ul class="card-features">
-          <li>YOLOv8 person detection + custom PyTorch activity classifier</li>
-          <li>FastAPI dashboard for site manager oversight</li>
-          <li>Per-shift productivity reports with idle event logs</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">YOLOv8</span>
-          <span class="card-tag">OpenCV</span>
-          <span class="card-tag">PyTorch</span>
-          <span class="card-tag">FastAPI</span>
+    <!-- 6 try-on -->
+    <section class="slide gutter" id="try-on" data-title="3D virtual try-on">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">3D vision</p>
+          <h2>Virtual try-on from a single photo</h2>
+          <p class="lede">Send one photo of a person and flat photos of the clothes. Get back a posed 3D body wearing the garments, with the fit measured in millimetres.</p>
+          <ul class="points">
+            <li>Estimates body shape and pose into an articulated 3D mesh</li>
+            <li>Drapes layered clothing, shirts under coats, without poking through the skin</li>
+            <li>Fit heatmap shows where cloth is tight, tailored or loose</li>
+            <li>Interactive viewer in the browser, export to GLB and OBJ</li>
+          </ul>
+          <div class="chips"><span class="chip">SMPL-X</span><span class="chip">Three.js</span><span class="chip">WebGL2</span><span class="chip">PyTorch</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span>Photo in, three views out</span><span class="ex">REAL OUTPUT</span></div>
+            <div class="shots">
+              <img class="a wide" src="assets/multiview.png" alt="Input photo of a person with a shirt and shorts, next to three 3D views of the dressed model" loading="eager">
+              <img src="assets/heat_sq.png" alt="3D clothing fit heatmap on a torso" style="grid-column:1;grid-row:2;aspect-ratio:auto;height:100%;max-height:230px;object-fit:cover;object-position:50% 45%">
+              <div class="gauge" style="grid-column:2;grid-row:2"><small>Fit check</small><strong style="font-size:34px">8–27 <i>mm</i></strong><span class="cap">Clearance from skin, measured per vertex</span></div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card reveal">
-        <span class="card-icon">🛍️</span>
-        <div class="card-eyebrow">PEEPALYTICS AI</div>
-        <h3 class="card-title">Retail Suspicious Activity Detection</h3>
-        <p class="card-desc">
-          Live retail surveillance pipeline detecting loitering, shelf-tampering,
-          and item concealment in real time — with instant WebSocket alerts and
-          annotated frame evidence logging.
-        </p>
-        <ul class="card-features">
-          <li>Fine-tuned deep learning action-recognition model on OpenCV frames</li>
-          <li>WebSocket push alerts to security staff + evidence snapshots</li>
-          <li>Gradio live-feed monitoring interface; Dockerised deployment</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">Deep Learning</span>
-          <span class="card-tag">OpenCV</span>
-          <span class="card-tag">WebSocket</span>
-          <span class="card-tag">Docker</span>
+    <!-- 7 search -->
+    <section class="slide gutter" id="search" data-title="Smart search">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Search and recommendations</p>
+          <h2>Search that understands the request</h2>
+          <p class="lede">People type what they want in plain words. The system turns it into filters, finds matches by meaning and by photo, and ranks them the way a good agent would.</p>
+          <ul class="points">
+            <li>Pulls out bedrooms, price, location and type, and remembers earlier messages</li>
+            <li>Matches on listing text and on images together</li>
+            <li>Re-ranks by distance, budget and what other people engaged with</li>
+            <li>Works for properties, products, jobs or any catalogue</li>
+          </ul>
+          <div class="chips"><span class="chip">Language models</span><span class="chip">FAISS</span><span class="chip">Flask API</span><span class="chip">Embeddings</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span>Property search</span><span class="ex">EXAMPLE</span></div>
+            <div class="sbar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>3 bed house near the beach, under $400k</div>
+            <div class="chips" style="margin:12px 0 14px"><span class="chip s">3 bedrooms</span><span class="chip s">House</span><span class="chip s">Near the beach</span><span class="chip s">Under $400k</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="res"><div class="th" style="background:var(--accent-soft)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></div><div><b>3 bed house, Seaview Road</b><span class="price">$385,000</span> <span>· 1.2 km from the beach</span><div class="tags"><span class="tag g">Text match</span><span class="tag v">Photo match</span></div></div></div>
+              <div class="res"><div class="th" style="background:var(--teal-soft)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></div><div><b>3 bed house, Palm Close</b><span class="price">$372,000</span> <span>· 2.8 km from the beach</span><div class="tags"><span class="tag g">Text match</span><span class="tag v">Photo match</span></div></div></div>
+            </div>
+            <p class="cap" style="margin-top:12px">Follow-up: “Something cheaper, with a garden.” Earlier messages are remembered.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card reveal">
-        <span class="card-icon">👗</span>
-        <div class="card-eyebrow">FREELANCE</div>
-        <h3 class="card-title">2D → 3D Garment Pipeline</h3>
-        <p class="card-desc">
-          Takes a single 2D photo of a person or garment and reconstructs a
-          detailed 3D mesh for virtual try-on — from depth estimation to
-          differentiable mesh refinement.
-        </p>
-        <ul class="card-features">
-          <li>Monocular depth estimation → PyTorch3D mesh refinement</li>
-          <li>Open3D point-cloud post-processing and garment visualisation</li>
-          <li>Docker containerised; FastAPI endpoint for e-commerce integration</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">PyTorch3D</span>
-          <span class="card-tag">Open3D</span>
-          <span class="card-tag">Docker</span>
-          <span class="card-tag">FastAPI</span>
+    <!-- 8 predictions -->
+    <section class="slide gutter" id="predictions" data-title="Predictions from your data">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Prediction and forecasting</p>
+          <h2>Risk scores and forecasts from your own records</h2>
+          <p class="lede">If you keep sheets, logs or forms, they can predict something useful. This one scores injury risk and potential for football players, and the approach carries over to churn, stock, demand or defaults.</p>
+          <ul class="points">
+            <li>Two models, one for risk and one for a rating, checked on cases they have not seen</li>
+            <li>Plain web form for staff to enter details and run a prediction</li>
+            <li>Every result is saved and searchable as history</li>
+            <li>Shows which inputs drive the score, so people can trust it</li>
+          </ul>
+          <div class="chips"><span class="chip">CatBoost</span><span class="chip">Random Forest</span><span class="chip">scikit-learn</span><span class="chip">Flask</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span>Scouting portal</span><span class="ex">EXAMPLE</span></div>
+            <div class="gauges">
+              <div class="gauge"><small>Injury risk</small><strong>27<i style="color:var(--amber)">%</i></strong><div class="meter"><b style="width:27%;background:var(--amber)"></b></div><p class="cap" style="margin-top:8px">Driven by days injured and minutes played</p></div>
+              <div class="gauge"><small>Projected potential</small><strong>81</strong><div class="meter"><b style="width:81%;background:var(--teal)"></b></div><p class="cap" style="margin-top:8px">Predicted rating out of 100</p></div>
+            </div>
+            <div class="hist" style="margin-top:14px">
+              <div><b class="mono">Player 0142</b><span>Midfielder</span><span>27% risk</span><b style="color:var(--teal)">81</b></div>
+              <div><b class="mono">Player 0141</b><span>Defender</span><span>12% risk</span><b style="color:var(--teal)">74</b></div>
+              <div><b class="mono">Player 0140</b><span>Forward</span><span>41% risk</span><b style="color:var(--teal)">88</b></div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card reveal">
-        <span class="card-icon">🌾</span>
-        <div class="card-eyebrow">FREELANCE</div>
-        <h3 class="card-title">Silo Volume Estimator</h3>
-        <p class="card-desc">
-          Python 3D point-cloud pipeline for grain storage facilities — ingests
-          LiDAR / structured-light scans, reconstructs grain surface mesh, and
-          computes fill volume via numerical integration.
-        </p>
-        <ul class="card-features">
-          <li>Open3D denoising + Poisson surface reconstruction</li>
-          <li>JSON report with volume estimates and confidence bounds</li>
-          <li>Non-invasive, fully automated inventory tracking</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">Open3D</span>
-          <span class="card-tag">NumPy</span>
-          <span class="card-tag">Point Cloud</span>
-          <span class="card-tag">Python</span>
+    <!-- 9 video agent -->
+    <section class="slide gutter" id="video-agent" data-title="Video-editing agent">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Agents</p>
+          <h2>An editor that adds motion without breaking the interview</h2>
+          <p class="lede">Give it raw interview or documentary footage. It finds the story beats, leaves the talking head alone, and brings the cutaway shots to life.</p>
+          <ul class="points">
+            <li>Marks on-camera speech and locks it so lip-sync stays exact</li>
+            <li>Gives cutaway clips a camera move from a fixed set of 15, such as dolly-in, pan or zoom</li>
+            <li>Checks continuity at every cut and retries when a clip does not match</li>
+            <li>Delivers a frame-accurate MP4 with the original audio untouched</li>
+          </ul>
+          <div class="chips"><span class="chip">Multimodal LLM</span><span class="chip">FFmpeg</span><span class="chip">Python</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span>Timeline</span><span class="ex">EXAMPLE</span></div>
+            <div class="tl">
+              <div class="tr"><span>Video</span><div class="lane"><i class="lk" style="flex:3">Interview · locked</i><i class="br" style="flex:2">Dolly in</i><i class="lk" style="flex:3">Interview · locked</i><i class="br" style="flex:2">Pan left</i><i class="lk" style="flex:2">Locked</i></div></div>
+              <div class="tr"><span>Audio</span><div class="lane"><i class="au" style="flex:1">Original audio, unchanged</i></div></div>
+              <div class="tr"><span>Checks</span><div class="lane"><i class="au" style="flex:1;background:var(--surface2);color:var(--muted);border-color:var(--line)">Cut continuity ✓ · Lip-sync ✓ · Duration ✓</i></div></div>
+            </div>
+            <p class="cap" style="margin-top:14px">Teal clips are never altered. Amber clips receive generated camera motion.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card reveal">
-        <span class="card-icon">⚽</span>
-        <div class="card-eyebrow">PERSONAL PROJECT</div>
-        <h3 class="card-title">Sport AI — Prediction Engine</h3>
-        <p class="card-desc">
-          Agentic sports prediction system autonomously retrieving live data,
-          processing contextual signals, and generating match outcome
-          probabilities with a Flask API and Gradio dashboard.
-        </p>
-        <ul class="card-features">
-          <li>LangChain autonomous data retrieval and reasoning chains</li>
-          <li>Ensemble ML model with contextual feature engineering</li>
-          <li>Flask prediction API + Gradio interactive dashboard</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag">LangChain</span>
-          <span class="card-tag">Flask</span>
-          <span class="card-tag">Gradio</span>
-          <span class="card-tag">ML</span>
+    <!-- 10 monitoring -->
+    <section class="slide gutter" id="monitoring" data-title="Site and store monitoring">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Video analytics</p>
+          <h2>Cameras that tell you what is happening</h2>
+          <p class="lede">Two systems on the same idea: follow each person through the scene, understand what they are doing, and report only what needs attention.</p>
+          <ul class="points">
+            <li>Construction sites: working, walking, standing or idle for over 5 seconds, with crew utilisation per shift</li>
+            <li>Checkout cameras: several live streams, stable IDs through crowding, alerts with a short clip before the event</li>
+            <li>Built to avoid false alarms, so teams keep trusting the alerts</li>
+          </ul>
+          <div class="chips"><span class="chip">YOLO pose</span><span class="chip">ByteTrack</span><span class="chip">Re-ID</span><span class="chip">WebRTC</span><span class="chip">FastAPI</span></div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span class="mono">site_cam_01</span><span class="ex">EXAMPLE</span></div>
+            <svg class="scene" viewBox="0 0 480 280" role="img" aria-label="Three workers tracked with status labels">
+              <rect class="s-sky" width="480" height="280"/><rect y="200" width="480" height="80" class="s-bld"/><path d="M0 200h480" class="s-line"/>
+              <g><rect x="60" y="60" width="92" height="150" rx="8" fill="none" stroke="var(--teal)" stroke-width="3"/><rect x="60" y="38" width="108" height="22" rx="5" fill="var(--teal)"/><text x="114" y="53" text-anchor="middle" class="s-lab" fill="var(--on-accent)">#1 Working</text>
+                <circle cx="106" cy="88" r="12" class="s-head"/><path class="s-fg" d="M106 100v50M106 112l-26 22M106 112l30 -6M106 150l-18 48M106 150l20 48"/></g>
+              <g><rect x="196" y="60" width="92" height="150" rx="8" fill="none" stroke="var(--amber)" stroke-width="3"/><rect x="196" y="38" width="106" height="22" rx="5" fill="var(--amber)"/><text x="249" y="53" text-anchor="middle" class="s-lab" fill="var(--on-accent)">#2 Idle 8 s</text>
+                <circle cx="242" cy="88" r="12" class="s-head"/><path class="s-fg" d="M242 100v50M242 114l-20 30M242 114l20 30M242 150l-8 48M242 150l8 48"/></g>
+              <g><rect x="330" y="60" width="92" height="150" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="330" y="38" width="104" height="22" rx="5" fill="var(--accent)"/><text x="382" y="53" text-anchor="middle" class="s-lab" fill="var(--on-accent)">#3 Walking</text>
+                <circle cx="378" cy="88" r="12" class="s-head"/><path class="s-fg" d="M378 100v50M378 112l-18 26M378 112l22 20M378 150l-22 44M378 150l24 44"/></g>
+            </svg>
+            <div class="gauges" style="margin-top:12px"><div class="gauge" style="padding:12px"><small>Crew active</small><strong style="font-size:30px;margin:2px 0">67<i>%</i></strong></div><div class="gauge" style="padding:12px"><small>Alerts today</small><strong style="font-size:30px;margin:2px 0">3</strong></div></div>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <!-- 11 more -->
+    <section class="slide gutter" id="more" data-title="More work">
+      <div class="inner wide">
+        <div>
+          <div class="head-block">
+            <p class="eyebrow">More work</p>
+            <h2>A wider range of problems solved</h2>
+            <p class="lede">A few more projects, from roads and farms to radio and land records.</p>
+          </div>
+          <div class="grid">
+            <article class="tile"><div class="ic"><svg><use href="#i-road"/></svg></div><h3>Traffic congestion forecasting</h3><p>Roundabout cameras measured zone by zone, with a rating now and a forecast for the next 10 seconds.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-leaf"/></svg></div><h3>Farm advisor platform</h3><p>Seven specialised agents using weather, soil moisture and market prices for daily briefs and spray alerts.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-mic"/></svg></div><h3>Speech to text for African languages</h3><p>Lingala, Shona and Luganda recordings transcribed into clean text and subtitles.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>Radio ad fingerprinting</h3><p>Listens to live stations and finds exactly when each ad or jingle was played.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-map"/></svg></div><h3>Survey plans to map data</h3><p>Scanned land survey sheets read into checked boundary polygons and an interactive map.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Silo volume estimator</h3><p>3D scans of a grain store turned into a fill-level report, without anyone climbing in.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-chat"/></svg></div><h3>Job manager assistant</h3><p>Say “move the morning job to 3pm” and it understands, even with follow-ups like “cancel it”.</p></article>
+            <article class="tile"><div class="ic"><svg><use href="#i-pen"/></svg></div><h3>Writers' room of agents</h3><p>Plotter, writer, editor and world-builder agents that draft stories together.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- Skills -->
-<section id="skills">
-  <p class="section-label">Technical Skills</p>
-  <h2 class="section-title">My Toolkit</h2>
-  <p class="section-sub">Technologies I reach for when building real systems.</p>
-  <div class="skills-grid reveal">
-    <div class="skill-group">
-      <div class="skill-group-title"><span>🧠</span> ML & Deep Learning</div>
-      <ul class="skill-list">
-        <li>CNNs / RNNs / Transformers</li>
-        <li>Computer Vision (YOLOv8, OpenCV)</li>
-        <li>NLP & Text Classification</li>
-        <li>Time Series Forecasting</li>
-        <li>Reinforcement Learning</li>
-        <li>Federated Learning</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><span>🤖</span> Agentic AI & LLMs</div>
-      <ul class="skill-list">
-        <li>LangChain / LangGraph</li>
-        <li>CrewAI / Autogen</li>
-        <li>OpenAI API / Groq / Gemini / Llama</li>
-        <li>RAG Pipelines + Vector Stores</li>
-        <li>Multi-Agent Orchestration</li>
-        <li>Tool-calling & Memory</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><span>🔬</span> Frameworks</div>
-      <ul class="skill-list">
-        <li>PyTorch / TensorFlow / Keras</li>
-        <li>Hugging Face Transformers</li>
-        <li>PyTorch3D / Open3D</li>
-        <li>Scikit-learn</li>
-        <li>MediaPipe</li>
-        <li>Tesseract / EasyOCR</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><span>🚀</span> Backend & Deployment</div>
-      <ul class="skill-list">
-        <li>FastAPI / Flask / Django</li>
-        <li>Gradio Interfaces</li>
-        <li>WebSocket APIs</li>
-        <li>Docker / Kubernetes</li>
-        <li>Terraform + GitHub Actions CI/CD</li>
-        <li>Gunicorn / Uvicorn</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><span>⚙️</span> Data Engineering</div>
-      <ul class="skill-list">
-        <li>Python / Pandas / NumPy</li>
-        <li>SQLAlchemy / SQL / PostgreSQL</li>
-        <li>ETL Pipeline Design</li>
-        <li>Data Validation & Cleaning</li>
-        <li>Web3 / On-chain Data</li>
-        <li>LiDAR / Point Cloud Processing</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title"><span>☁️</span> Cloud & Infrastructure</div>
-      <ul class="skill-list">
-        <li>AWS (EC2, S3, Lambda)</li>
-        <li>Google Cloud Platform</li>
-        <li>Microsoft Azure</li>
-        <li>Blockchain Integrations</li>
-        <li>Microservices Architecture</li>
-        <li>Container Orchestration</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <!-- 12 process -->
+    <section class="slide gutter" id="process" data-title="How we work">
+      <div class="inner wide">
+        <div>
+          <div class="head-block">
+            <p class="eyebrow">How we work</p>
+            <h2>You see it working before you commit</h2>
+            <p class="lede">Most AI projects stall between a demo and something people use. The steps below are built to close that gap.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><h3>Share a sample</h3><p>A few documents, clips or rows of data, plus the decision it should help with and who will use it.</p></div>
+            <div class="step"><span class="n">2</span><h3>Prototype on your data</h3><p>A working version, quickly. You judge it on real results, not promises.</p></div>
+            <div class="step"><span class="n">3</span><h3>Build and test</h3><p>If the numbers hold up, it becomes a proper system: tested code, an API or a dashboard.</p></div>
+            <div class="step"><span class="n">4</span><h3>Hand over</h3><p>Clear documentation and a walkthrough so your team can run it without me.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- Contact -->
-<section id="contact">
-  <div class="contact-inner reveal">
-    <p class="section-label">Contact</p>
-    <h2 class="section-title">Let's Build Something</h2>
-    <p class="section-sub">
-      Open to roles, freelance projects, and interesting conversations about AI.
-      Reach out — I respond quickly.
-    </p>
-    <a href="mailto:devtimlas@gmail.com" class="btn btn-gold" style="display:inline-flex;margin-bottom:32px">
-      Send an Email →
-    </a>
-    <div class="contact-links">
-      <a href="https://github.com/DevTimlas" target="_blank" class="contact-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="mailto:timilehinoladejo@yahoo.com" class="contact-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-        Yahoo Mail
-      </a>
-      <a href="tel:+2349165468853" class="contact-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
-        +234 916 546 8853
-      </a>
-    </div>
-  </div>
-</section>
+    <!-- 13 about -->
+    <section class="slide gutter" id="about" data-title="About">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">About</p>
+          <h2>I turn messy problems into working systems</h2>
+          <p class="lede">I'm Timilehin, an AI and machine learning engineer based in Lagos, Nigeria. I have been freelancing since 2020 and also work as an AI engineer on a remote US team.</p>
+          <p class="lede">I like the part between the demo and the real thing: edge cases, speed, monitoring and documentation. Whatever I build has to run when I'm not in the room.</p>
+        </div>
+        <div class="visual">
+          <div class="panel skills">
+            <div><h3>Computer vision and 3D</h3><div class="chips"><span class="chip s">Detection and tracking</span><span class="chip s">OCR</span><span class="chip s">Pose</span><span class="chip s">Point clouds</span><span class="chip s">3D reconstruction</span></div></div>
+            <div><h3>Language models and agents</h3><div class="chips"><span class="chip s">RAG</span><span class="chip s">Multi-agent systems</span><span class="chip s">Tool calling</span><span class="chip s">LangChain</span><span class="chip s">LangGraph</span></div></div>
+            <div><h3>Machine learning</h3><div class="chips"><span class="chip s">PyTorch</span><span class="chip s">TensorFlow</span><span class="chip s">scikit-learn</span><span class="chip s">Forecasting</span><span class="chip s">Speech</span></div></div>
+            <div><h3>Shipping it</h3><div class="chips"><span class="chip s">FastAPI</span><span class="chip s">Flask</span><span class="chip s">Docker</span><span class="chip s">AWS</span><span class="chip s">CI/CD</span><span class="chip s">SQL</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- Footer -->
-<footer>
-  <div class="footer-copy">© 2025 <strong>Timilehin Oladejo</strong>. Built from scratch.</div>
-  <div class="footer-copy">Lagos, Nigeria · Remote-first</div>
-</footer>
+    <!-- 14 contact -->
+    <section class="slide gutter" id="contact" data-title="Contact">
+      <div class="inner">
+        <div class="copy">
+          <p class="eyebrow">Let's talk</p>
+          <h2>Tell me what is slowing your team down</h2>
+          <p class="lede">Send a sample of your data, the decision it should support, and who will use it. I'll reply with a scoped plan.</p>
+          <p class="cap">Know someone who could use this? Feel free to pass this page along.</p>
+        </div>
+        <div class="visual">
+          <div class="contact-list">
+            <div class="crow"><div class="ic"><svg><use href="#i-mail"/></svg></div><div><small>Email</small><span class="v" id="c-mail">devtimlas@gmail.com</span></div><button class="btn small" data-copy="c-mail">Copy</button></div>
+            <div class="crow"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><small>Phone and WhatsApp</small><span class="v" id="c-tel">+234 916 546 8853</span></div><button class="btn small" data-copy="c-tel">Copy</button></div>
+            <div class="crow"><div class="ic"><svg><use href="#i-code"/></svg></div><div><small>GitHub</small><span class="v">github.com/DevTimlas</span></div><a class="btn small" href="https://github.com/DevTimlas" target="_blank" rel="noopener">Open</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bar gutter">
+    <button class="nav" id="prev" aria-label="Previous slide"><svg><use href="#i-left"/></svg></button>
+    <div class="mid">
+      <div class="now" id="now" aria-live="polite"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+    <button class="nav" id="next" aria-label="Next slide"><svg><use href="#i-right"/></svg></button>
+  </footer>
+</div>
 
 <script>
-  // Custom cursor
-  const dot = document.getElementById('dot');
-  const ring = document.getElementById('ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  function animCursor() {
-    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animCursor);
-  }
-  animCursor();
-  document.querySelectorAll('a,button').forEach(el => {
-    el.addEventListener('mouseenter', () => { ring.style.width='48px'; ring.style.height='48px'; ring.style.opacity='1'; });
-    el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; ring.style.opacity='0.6'; });
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var pager=document.getElementById('pager'), now=document.getElementById('now');
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var cur=-1, dots=[];
+
+  slides.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label','Go to '+s.dataset.title);
+    b.addEventListener('click',function(){go(i)});
+    pager.appendChild(b); dots.push(b);
   });
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.1 });
-  reveals.forEach(r => obs.observe(r));
-
-  // Active nav highlight
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+  function pad(n){return (n<10?'0':'')+n}
+  function mark(i){
+    if(i===cur) return; cur=i;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+    now.innerHTML='<span>'+pad(i+1)+' / '+pad(slides.length)+'</span>'+slides[i].dataset.title;
+    prev.disabled=i===0; next.disabled=i===slides.length-1;
+    if(location.hash!=='#'+slides[i].id){ try{history.replaceState(null,'','#'+slides[i].id)}catch(e){} }
+  }
+  function go(i,instant){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    deck.scrollTo({left:i*deck.clientWidth,behavior:instant?'auto':'smooth'});
+    mark(i);
+  }
+  function idx(){return Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth))}
+  var t; deck.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){mark(idx())},60)},{passive:true});
+  prev.addEventListener('click',function(){go(idx()-1)});
+  next.addEventListener('click',function(){go(idx()+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(idx()+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(idx()-1)}
+    else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(slides.length-1)}
+  });
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(el){
+    el.addEventListener('click',function(){var id=el.dataset.go;slides.forEach(function(s,k){if(s.id===id)go(k)})});
+  });
+  [].forEach.call(document.querySelectorAll('[data-step]'),function(el){
+    el.addEventListener('click',function(){go(idx()+parseInt(el.dataset.step,10))});
+  });
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.dataset.copy), txt=el.textContent.trim();
+      function done(ok){btn.textContent=ok?'Copied':'Selected';setTimeout(function(){btn.textContent='Copy'},1600)}
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done(false)}
+      try{ navigator.clipboard.writeText(txt).then(function(){done(true)},sel) }catch(e){ sel() }
     });
   });
+  window.addEventListener('resize',function(){go(cur<0?0:cur,true)});
+  function fromHash(){
+    var h=location.hash.slice(1), i=0;
+    slides.forEach(function(s,k){if(s.id===h)i=k});
+    go(i,true);
+  }
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);slides.forEach(function(s,k){if(s.id===h&&k!==cur)go(k)})});
+  fromHash();
+})();
 </script>
-</body>
-</html>
